@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Animated-croissant-ac30a2</string>
+    <string name="start_url" translatable="false" formatted="false">https://animated-croissant-ac30a2.netlify.app</string>
+    <string name="offline_title">No internet connection</string>
+    <string name="offline_retry">Try again</string>
+</resources>
