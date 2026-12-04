@@ -25,13 +25,14 @@ jobs:
       - name: Create Android project
         run: |
           set -e
-          APP_URL="https://serene-hotteok-6887ed.netlify.app"
+          APP_URL="file:///android_asset/index.html"
           APP_NAME="Pixel GP 96"
           PKG="com.ron.pixelgp"
 
-          mkdir -p app-src/app/src/main/java/com/ron/pixelgp app-src/app/src/main/res/drawable
+          mkdir -p app-src/app/src/main/java/com/ron/pixelgp app-src/app/src/main/res/drawable app-src/app/src/main/assets
           cd app-src
           cp ../icon.png app/src/main/res/drawable/icon.png
+          cp ../index.html app/src/main/assets/index.html
 
           cat > settings.gradle <<'EOF'
           pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
@@ -72,6 +73,7 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.INTERNET" />
+              <uses-permission android:name="android.permission.VIBRATE" />
               <application
                   android:label="$APP_NAME"
                   android:icon="@drawable/icon"
